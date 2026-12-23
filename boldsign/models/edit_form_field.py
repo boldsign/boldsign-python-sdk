@@ -23,9 +23,12 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from boldsign.models.attachment_info import AttachmentInfo
 from boldsign.models.conditional_rule import ConditionalRule
+from boldsign.models.currency_format_settings import CurrencyFormatSettings
+from boldsign.models.custom_format_settings import CustomFormatSettings
 from boldsign.models.editable_date_field_settings import EditableDateFieldSettings
 from boldsign.models.formula_field_settings import FormulaFieldSettings
 from boldsign.models.image_info import ImageInfo
+from boldsign.models.number_format_settings import NumberFormatSettings
 from boldsign.models.rectangle import Rectangle
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
@@ -75,11 +78,15 @@ class EditFormField(BaseModel):
     background_hex_color: Optional[StrictStr] = Field(default=None, alias="backgroundHexColor")
     tab_index: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-1)]] = Field(default=None, alias="tabIndex")
     formula_field_settings: Optional[FormulaFieldSettings] = Field(default=None, alias="formulaFieldSettings")
+    number_format_settings: Optional[NumberFormatSettings] = Field(default=None, alias="numberFormatSettings")
+    currency_format_settings: Optional[CurrencyFormatSettings] = Field(default=None, alias="currencyFormatSettings")
+    custom_format_settings: Optional[CustomFormatSettings] = Field(default=None, alias="customFormatSettings")
+    formula_format_type: Optional[StrictStr] = Field(default=None, alias="formulaFormatType")
     resize_option: Optional[StrictStr] = Field(default=None, alias="resizeOption")
     allow_edit_form_field: Optional[StrictBool] = Field(default=None, alias="allowEditFormField")
     allow_delete_form_field: Optional[StrictBool] = Field(default=None, alias="allowDeleteFormField")
     is_masked: Optional[StrictBool] = Field(default=False, alias="isMasked")
-    __properties: ClassVar[List[str]] = ["editAction", "id", "name", "fieldType", "pageNumber", "bounds", "isRequired", "value", "fontSize", "font", "fontHexColor", "isBoldFont", "isItalicFont", "isUnderLineFont", "lineHeight", "characterLimit", "groupName", "label", "placeHolder", "validationType", "validationCustomRegex", "validationCustomRegexMessage", "dateFormat", "timeFormat", "imageInfo", "attachmentInfo", "editableDateFieldSettings", "conditionalRules", "hyperlinkText", "dropdownOptions", "isReadOnly", "dataSyncTag", "textAlign", "textDirection", "characterSpacing", "backgroundHexColor", "tabIndex", "formulaFieldSettings", "resizeOption", "allowEditFormField", "allowDeleteFormField", "isMasked"]
+    __properties: ClassVar[List[str]] = ["editAction", "id", "name", "fieldType", "pageNumber", "bounds", "isRequired", "value", "fontSize", "font", "fontHexColor", "isBoldFont", "isItalicFont", "isUnderLineFont", "lineHeight", "characterLimit", "groupName", "label", "placeHolder", "validationType", "validationCustomRegex", "validationCustomRegexMessage", "dateFormat", "timeFormat", "imageInfo", "attachmentInfo", "editableDateFieldSettings", "conditionalRules", "hyperlinkText", "dropdownOptions", "isReadOnly", "dataSyncTag", "textAlign", "textDirection", "characterSpacing", "backgroundHexColor", "tabIndex", "formulaFieldSettings", "numberFormatSettings", "currencyFormatSettings", "customFormatSettings", "formulaFormatType", "resizeOption", "allowEditFormField", "allowDeleteFormField", "isMasked"]
 
     @field_validator('edit_action')
     def edit_action_validate_enum(cls, value):
@@ -114,8 +121,8 @@ class EditFormField(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex']):
-            raise ValueError("must be one of enum values ('None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex')")
+        if value not in set(['None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex', 'CustomFormat']):
+            raise ValueError("must be one of enum values ('None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex', 'CustomFormat')")
         return value
 
     @field_validator('text_align')
@@ -136,6 +143,16 @@ class EditFormField(BaseModel):
 
         if value not in set(['LTR', 'RTL']):
             raise ValueError("must be one of enum values ('LTR', 'RTL')")
+        return value
+
+    @field_validator('formula_format_type')
+    def formula_format_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['None', 'Number', 'DateTime', 'Currency']):
+            raise ValueError("must be one of enum values ('None', 'Number', 'DateTime', 'Currency')")
         return value
 
     @field_validator('resize_option')
@@ -264,6 +281,10 @@ class EditFormField(BaseModel):
             "backgroundHexColor": obj.get("backgroundHexColor"),
             "tabIndex": obj.get("tabIndex"),
             "formulaFieldSettings": FormulaFieldSettings.from_dict(obj["formulaFieldSettings"]) if obj.get("formulaFieldSettings") is not None else None,
+            "numberFormatSettings": NumberFormatSettings.from_dict(obj["numberFormatSettings"]) if obj.get("numberFormatSettings") is not None else None,
+            "currencyFormatSettings": CurrencyFormatSettings.from_dict(obj["currencyFormatSettings"]) if obj.get("currencyFormatSettings") is not None else None,
+            "customFormatSettings": CustomFormatSettings.from_dict(obj["customFormatSettings"]) if obj.get("customFormatSettings") is not None else None,
+            "formulaFormatType": obj.get("formulaFormatType"),
             "resizeOption": obj.get("resizeOption"),
             "allowEditFormField": obj.get("allowEditFormField"),
             "allowDeleteFormField": obj.get("allowDeleteFormField"),
@@ -322,6 +343,10 @@ class EditFormField(BaseModel):
             "background_hex_color": "(str,)",
             "tab_index": "(int,)",
             "formula_field_settings": "(FormulaFieldSettings,)",
+            "number_format_settings": "(NumberFormatSettings,)",
+            "currency_format_settings": "(CurrencyFormatSettings,)",
+            "custom_format_settings": "(CustomFormatSettings,)",
+            "formula_format_type": "(str,)",
             "resize_option": "(str,)",
             "allow_edit_form_field": "(bool,)",
             "allow_delete_form_field": "(bool,)",

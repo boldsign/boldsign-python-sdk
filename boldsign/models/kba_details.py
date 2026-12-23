@@ -33,8 +33,9 @@ class KbaDetails(BaseModel):
     type: Optional[StrictStr] = None
     maximum_retry_count: Optional[StrictInt] = Field(default=None, alias="maximumRetryCount")
     name_matcher: Optional[StrictStr] = Field(default=None, alias="nameMatcher")
+    required_personal_details: Optional[List[StrictStr]] = Field(default=None, alias="requiredPersonalDetails")
     status: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["type", "maximumRetryCount", "nameMatcher", "status"]
+    __properties: ClassVar[List[str]] = ["type", "maximumRetryCount", "nameMatcher", "requiredPersonalDetails", "status"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -116,6 +117,7 @@ class KbaDetails(BaseModel):
             "type": obj.get("type"),
             "maximumRetryCount": obj.get("maximumRetryCount"),
             "nameMatcher": obj.get("nameMatcher"),
+            "requiredPersonalDetails": obj.get("requiredPersonalDetails"),
             "status": obj.get("status")
         })
         return _obj
@@ -136,11 +138,13 @@ class KbaDetails(BaseModel):
             "type": "(str,)",
             "maximum_retry_count": "(int,)",
             "name_matcher": "(str,)",
+            "required_personal_details": "(List[str],)",
             "status": "(str,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
+            "required_personal_details",
         ]
 

@@ -22,11 +22,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from boldsign.models.authentication_settings import AuthenticationSettings
+from boldsign.models.document_witness import DocumentWitness
 from boldsign.models.form_field import FormField
 from boldsign.models.identity_verification_settings import IdentityVerificationSettings
 from boldsign.models.kba_settings import KbaSettings
 from boldsign.models.phone_number import PhoneNumber
 from boldsign.models.recipient_notification_settings import RecipientNotificationSettings
+from boldsign.models.witness_settings import WitnessSettings
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -62,7 +64,9 @@ class DocumentSigner(BaseModel):
     authentication_retry_count: Optional[Annotated[int, Field(le=10, strict=True, ge=1)]] = Field(default=None, alias="authenticationRetryCount")
     enable_qes: Optional[StrictBool] = Field(default=None, alias="enableQes")
     authentication_settings: Optional[AuthenticationSettings] = Field(default=None, alias="authenticationSettings")
-    __properties: ClassVar[List[str]] = ["id", "name", "emailAddress", "privateMessage", "authenticationType", "phoneNumber", "deliveryMode", "authenticationCode", "identityVerificationSettings", "kbaSettings", "signerOrder", "enableEmailOTP", "signerType", "hostEmail", "signerRole", "allowFieldConfiguration", "formFields", "language", "locale", "signType", "groupId", "recipientNotificationSettings", "authenticationRetryCount", "enableQes", "authenticationSettings"]
+    witnesses: Optional[Annotated[List[DocumentWitness], Field(max_length=2)]] = None
+    witness_settings: Optional[WitnessSettings] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["id", "name", "emailAddress", "privateMessage", "authenticationType", "phoneNumber", "deliveryMode", "authenticationCode", "identityVerificationSettings", "kbaSettings", "signerOrder", "enableEmailOTP", "signerType", "hostEmail", "signerRole", "allowFieldConfiguration", "formFields", "language", "locale", "signType", "groupId", "recipientNotificationSettings", "authenticationRetryCount", "enableQes", "authenticationSettings", "witnesses", "witnessSettings"]
 
     @field_validator('authentication_type')
     def authentication_type_validate_enum(cls, value):
@@ -225,7 +229,9 @@ class DocumentSigner(BaseModel):
             "recipientNotificationSettings": RecipientNotificationSettings.from_dict(obj["recipientNotificationSettings"]) if obj.get("recipientNotificationSettings") is not None else None,
             "authenticationRetryCount": obj.get("authenticationRetryCount"),
             "enableQes": obj.get("enableQes"),
-            "authenticationSettings": AuthenticationSettings.from_dict(obj["authenticationSettings"]) if obj.get("authenticationSettings") is not None else None
+            "authenticationSettings": AuthenticationSettings.from_dict(obj["authenticationSettings"]) if obj.get("authenticationSettings") is not None else None,
+            "witnesses": [DocumentWitness.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettings.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -267,11 +273,14 @@ class DocumentSigner(BaseModel):
             "authentication_retry_count": "(int,)",
             "enable_qes": "(bool,)",
             "authentication_settings": "(AuthenticationSettings,)",
+            "witnesses": "(List[DocumentWitness],)",
+            "witness_settings": "(WitnessSettings,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
             "form_fields",
+            "witnesses",
         ]
 

@@ -6919,6 +6919,7 @@ class DocumentApi:
         self,
         document_id: StrictStr,
         signer_email: Optional[StrictStr] = None,
+        witness_email: Optional[StrictStr] = None,
         country_code: Optional[StrictStr] = None,
         phone_number: Optional[StrictStr] = None,
         sign_link_valid_till: Optional[datetime] = None,
@@ -6943,6 +6944,8 @@ class DocumentApi:
         :type document_id: str
         :param signer_email:
         :type signer_email: str
+        :param witness_email:
+        :type witness_email: str
         :param country_code:
         :type country_code: str
         :param phone_number:
@@ -6976,6 +6979,7 @@ class DocumentApi:
         _param = self._get_embedded_sign_link_serialize(
             document_id=document_id,
             signer_email=signer_email,
+            witness_email=witness_email,
             country_code=country_code,
             phone_number=phone_number,
             sign_link_valid_till=sign_link_valid_till,
@@ -7007,6 +7011,7 @@ class DocumentApi:
         self,
         document_id: StrictStr,
         signer_email: Optional[StrictStr] = None,
+        witness_email: Optional[StrictStr] = None,
         country_code: Optional[StrictStr] = None,
         phone_number: Optional[StrictStr] = None,
         sign_link_valid_till: Optional[datetime] = None,
@@ -7031,6 +7036,8 @@ class DocumentApi:
         :type document_id: str
         :param signer_email:
         :type signer_email: str
+        :param witness_email:
+        :type witness_email: str
         :param country_code:
         :type country_code: str
         :param phone_number:
@@ -7064,6 +7071,7 @@ class DocumentApi:
         _param = self._get_embedded_sign_link_serialize(
             document_id=document_id,
             signer_email=signer_email,
+            witness_email=witness_email,
             country_code=country_code,
             phone_number=phone_number,
             sign_link_valid_till=sign_link_valid_till,
@@ -7095,6 +7103,7 @@ class DocumentApi:
         self,
         document_id: StrictStr,
         signer_email: Optional[StrictStr] = None,
+        witness_email: Optional[StrictStr] = None,
         country_code: Optional[StrictStr] = None,
         phone_number: Optional[StrictStr] = None,
         sign_link_valid_till: Optional[datetime] = None,
@@ -7119,6 +7128,8 @@ class DocumentApi:
         :type document_id: str
         :param signer_email:
         :type signer_email: str
+        :param witness_email:
+        :type witness_email: str
         :param country_code:
         :type country_code: str
         :param phone_number:
@@ -7152,6 +7163,7 @@ class DocumentApi:
         _param = self._get_embedded_sign_link_serialize(
             document_id=document_id,
             signer_email=signer_email,
+            witness_email=witness_email,
             country_code=country_code,
             phone_number=phone_number,
             sign_link_valid_till=sign_link_valid_till,
@@ -7178,6 +7190,7 @@ class DocumentApi:
         self,
         document_id,
         signer_email,
+        witness_email,
         country_code,
         phone_number,
         sign_link_valid_till,
@@ -7209,6 +7222,10 @@ class DocumentApi:
         if signer_email is not None:
             
             _query_params.append(('SignerEmail', signer_email))
+            
+        if witness_email is not None:
+            
+            _query_params.append(('WitnessEmail', witness_email))
             
         if country_code is not None:
             

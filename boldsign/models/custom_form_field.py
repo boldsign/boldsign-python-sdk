@@ -23,9 +23,12 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from boldsign.models.attachment_info import AttachmentInfo
 from boldsign.models.checkbox_validation_settings import CheckboxValidationSettings
+from boldsign.models.currency_format_settings import CurrencyFormatSettings
+from boldsign.models.custom_format_settings import CustomFormatSettings
 from boldsign.models.editable_date_field_settings import EditableDateFieldSettings
 from boldsign.models.group_option import GroupOption
 from boldsign.models.image_info import ImageInfo
+from boldsign.models.number_format_settings import NumberFormatSettings
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -72,7 +75,11 @@ class CustomFormField(BaseModel):
     background_hex_color: Optional[StrictStr] = Field(default=None, alias="backgroundHexColor")
     resize_option: Optional[StrictStr] = Field(default=None, alias="resizeOption")
     is_masked: Optional[StrictBool] = Field(default=False, alias="isMasked")
-    __properties: ClassVar[List[str]] = ["fieldType", "width", "height", "isRequired", "isReadOnly", "value", "fontSize", "font", "groupOptions", "checkboxValidationSettings", "fontHexColor", "isBoldFont", "isItalicFont", "isUnderLineFont", "lineHeight", "characterLimit", "placeHolder", "validationType", "validationCustomRegex", "validationCustomRegexMessage", "dateFormat", "timeFormat", "imageInfo", "attachmentInfo", "editableDateFieldSettings", "hyperlinkText", "dataSyncTag", "dropdownOptions", "textAlign", "textDirection", "characterSpacing", "idPrefix", "restrictIdPrefixChange", "backgroundHexColor", "resizeOption", "isMasked"]
+    number_format_settings: Optional[NumberFormatSettings] = Field(default=None, alias="numberFormatSettings")
+    currency_format_settings: Optional[CurrencyFormatSettings] = Field(default=None, alias="currencyFormatSettings")
+    custom_format_settings: Optional[CustomFormatSettings] = Field(default=None, alias="customFormatSettings")
+    formula_format_type: Optional[StrictStr] = Field(default=None, alias="formulaFormatType")
+    __properties: ClassVar[List[str]] = ["fieldType", "width", "height", "isRequired", "isReadOnly", "value", "fontSize", "font", "groupOptions", "checkboxValidationSettings", "fontHexColor", "isBoldFont", "isItalicFont", "isUnderLineFont", "lineHeight", "characterLimit", "placeHolder", "validationType", "validationCustomRegex", "validationCustomRegexMessage", "dateFormat", "timeFormat", "imageInfo", "attachmentInfo", "editableDateFieldSettings", "hyperlinkText", "dataSyncTag", "dropdownOptions", "textAlign", "textDirection", "characterSpacing", "idPrefix", "restrictIdPrefixChange", "backgroundHexColor", "resizeOption", "isMasked", "numberFormatSettings", "currencyFormatSettings", "customFormatSettings", "formulaFormatType"]
 
     @field_validator('field_type')
     def field_type_validate_enum(cls, value):
@@ -97,8 +104,8 @@ class CustomFormField(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex']):
-            raise ValueError("must be one of enum values ('None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex')")
+        if value not in set(['None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex', 'CustomFormat']):
+            raise ValueError("must be one of enum values ('None', 'NumbersOnly', 'EmailAddress', 'Currency', 'CustomRegex', 'CustomFormat')")
         return value
 
     @field_validator('text_align')
@@ -129,6 +136,16 @@ class CustomFormField(BaseModel):
 
         if value not in set(['GrowVertically', 'GrowHorizontally', 'GrowBoth', 'Fixed', 'AutoResizeFont']):
             raise ValueError("must be one of enum values ('GrowVertically', 'GrowHorizontally', 'GrowBoth', 'Fixed', 'AutoResizeFont')")
+        return value
+
+    @field_validator('formula_format_type')
+    def formula_format_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['None', 'Number', 'DateTime', 'Currency']):
+            raise ValueError("must be one of enum values ('None', 'Number', 'DateTime', 'Currency')")
         return value
 
     model_config = ConfigDict(
@@ -243,7 +260,11 @@ class CustomFormField(BaseModel):
             "restrictIdPrefixChange": obj.get("restrictIdPrefixChange") if obj.get("restrictIdPrefixChange") is not None else False,
             "backgroundHexColor": obj.get("backgroundHexColor"),
             "resizeOption": obj.get("resizeOption"),
-            "isMasked": obj.get("isMasked") if obj.get("isMasked") is not None else False
+            "isMasked": obj.get("isMasked") if obj.get("isMasked") is not None else False,
+            "numberFormatSettings": NumberFormatSettings.from_dict(obj["numberFormatSettings"]) if obj.get("numberFormatSettings") is not None else None,
+            "currencyFormatSettings": CurrencyFormatSettings.from_dict(obj["currencyFormatSettings"]) if obj.get("currencyFormatSettings") is not None else None,
+            "customFormatSettings": CustomFormatSettings.from_dict(obj["customFormatSettings"]) if obj.get("customFormatSettings") is not None else None,
+            "formulaFormatType": obj.get("formulaFormatType")
         })
         return _obj
 
@@ -296,6 +317,10 @@ class CustomFormField(BaseModel):
             "background_hex_color": "(str,)",
             "resize_option": "(str,)",
             "is_masked": "(bool,)",
+            "number_format_settings": "(NumberFormatSettings,)",
+            "currency_format_settings": "(CurrencyFormatSettings,)",
+            "custom_format_settings": "(CustomFormatSettings,)",
+            "formula_format_type": "(str,)",
         }
 
     @classmethod

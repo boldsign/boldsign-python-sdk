@@ -49,10 +49,12 @@ from boldsign.models.create_team_request import CreateTeamRequest
 from boldsign.models.create_template_request import CreateTemplateRequest
 from boldsign.models.create_user import CreateUser
 from boldsign.models.creators import Creators
+from boldsign.models.currency_format_settings import CurrencyFormatSettings
 from boldsign.models.custom_domain_settings import CustomDomainSettings
 from boldsign.models.custom_field_collection import CustomFieldCollection
 from boldsign.models.custom_field_message import CustomFieldMessage
 from boldsign.models.custom_form_field import CustomFormField
+from boldsign.models.custom_format_settings import CustomFormatSettings
 from boldsign.models.delete_custom_field_reply import DeleteCustomFieldReply
 from boldsign.models.document import Document
 from boldsign.models.document_cc import DocumentCC
@@ -75,11 +77,16 @@ from boldsign.models.document_signer import DocumentSigner
 from boldsign.models.document_signer_details import DocumentSignerDetails
 from boldsign.models.document_signer_webhook_model import DocumentSignerWebhookModel
 from boldsign.models.document_tags import DocumentTags
+from boldsign.models.document_witness import DocumentWitness
+from boldsign.models.document_witness_details import DocumentWitnessDetails
+from boldsign.models.document_witness_webhook_model import DocumentWitnessWebhookModel
 from boldsign.models.download_image_request import DownloadImageRequest
 from boldsign.models.edit_document_file import EditDocumentFile
 from boldsign.models.edit_document_json_file import EditDocumentJsonFile
 from boldsign.models.edit_document_request import EditDocumentRequest
 from boldsign.models.edit_document_signer import EditDocumentSigner
+from boldsign.models.edit_document_witness import EditDocumentWitness
+from boldsign.models.edit_document_witness_settings import EditDocumentWitnessSettings
 from boldsign.models.edit_form_field import EditFormField
 from boldsign.models.edit_sender_identity_request import EditSenderIdentityRequest
 from boldsign.models.edit_template_request import EditTemplateRequest
@@ -141,6 +148,7 @@ from boldsign.models.merge_and_send_for_sign_form import MergeAndSendForSignForm
 from boldsign.models.model_date import ModelDate
 from boldsign.models.modification_details import ModificationDetails
 from boldsign.models.notification_settings import NotificationSettings
+from boldsign.models.number_format_settings import NumberFormatSettings
 from boldsign.models.page_details import PageDetails
 from boldsign.models.phone_number import PhoneNumber
 from boldsign.models.phone_number_webhook_model import PhoneNumberWebhookModel
@@ -190,6 +198,7 @@ from boldsign.models.template_group_signer_webhook_model import TemplateGroupSig
 from boldsign.models.template_properties import TemplateProperties
 from boldsign.models.template_records import TemplateRecords
 from boldsign.models.template_role import TemplateRole
+from boldsign.models.template_role_witness import TemplateRoleWitness
 from boldsign.models.template_sender import TemplateSender
 from boldsign.models.template_sender_detail import TemplateSenderDetail
 from boldsign.models.template_sender_details import TemplateSenderDetails
@@ -202,6 +211,8 @@ from boldsign.models.template_signer_details import TemplateSignerDetails
 from boldsign.models.template_tag import TemplateTag
 from boldsign.models.template_team_share import TemplateTeamShare
 from boldsign.models.template_team_share_request import TemplateTeamShareRequest
+from boldsign.models.template_witness_details import TemplateWitnessDetails
+from boldsign.models.template_witness_webhook_model import TemplateWitnessWebhookModel
 from boldsign.models.text_tag_definition import TextTagDefinition
 from boldsign.models.text_tag_offset import TextTagOffset
 from boldsign.models.update_group_contact import UpdateGroupContact
@@ -219,3 +230,6 @@ from boldsign.models.webhook_actor_details import WebhookActorDetails
 from boldsign.models.webhook_context import WebhookContext
 from boldsign.models.webhook_event import WebhookEvent
 from boldsign.models.webhook_event_metadata import WebhookEventMetadata
+from boldsign.models.witness_settings import WitnessSettings
+from boldsign.models.witness_settings_details import WitnessSettingsDetails
+from boldsign.models.witness_settings_webhook_model import WitnessSettingsWebhookModel

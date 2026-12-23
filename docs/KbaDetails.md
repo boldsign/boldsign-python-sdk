@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **type** | **str** |  | [optional] 
 **maximum_retry_count** | **int** |  | [optional] 
 **name_matcher** | **str** |  | [optional] 
+**required_personal_details** | **List[str]** |  | [optional] 
 **status** | **str** |  | [optional] 
 
 ## Example

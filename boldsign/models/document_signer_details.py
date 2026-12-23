@@ -21,12 +21,14 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from boldsign.models.document_form_fields import DocumentFormFields
+from boldsign.models.document_witness_details import DocumentWitnessDetails
 from boldsign.models.group_signer import GroupSigner
 from boldsign.models.id_verification_details import IdVerificationDetails
 from boldsign.models.kba_details import KbaDetails
 from boldsign.models.phone_number import PhoneNumber
 from boldsign.models.recipient_notification_settings import RecipientNotificationSettings
 from boldsign.models.signer_authentication_settings import SignerAuthenticationSettings
+from boldsign.models.witness_settings_details import WitnessSettingsDetails
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -69,7 +71,9 @@ class DocumentSignerDetails(BaseModel):
     delivery_mode: Optional[StrictStr] = Field(default=None, alias="deliveryMode")
     authentication_settings: Optional[SignerAuthenticationSettings] = Field(default=None, alias="authenticationSettings")
     group_signers: Optional[List[GroupSigner]] = Field(default=None, alias="groupSigners")
-    __properties: ClassVar[List[str]] = ["id", "signerName", "signerRole", "signerEmail", "status", "enableAccessCode", "isAuthenticationFailed", "enableEmailOTP", "authenticationType", "isDeliveryFailed", "isViewed", "order", "signerType", "hostEmail", "hostName", "isReassigned", "privateMessage", "allowFieldConfiguration", "formFields", "language", "locale", "signType", "groupId", "phoneNumber", "idVerification", "kba", "recipientNotificationSettings", "authenticationRetryCount", "enableQes", "deliveryMode", "authenticationSettings", "groupSigners"]
+    witnesses: Optional[List[DocumentWitnessDetails]] = None
+    witness_settings: Optional[WitnessSettingsDetails] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["id", "signerName", "signerRole", "signerEmail", "status", "enableAccessCode", "isAuthenticationFailed", "enableEmailOTP", "authenticationType", "isDeliveryFailed", "isViewed", "order", "signerType", "hostEmail", "hostName", "isReassigned", "privateMessage", "allowFieldConfiguration", "formFields", "language", "locale", "signType", "groupId", "phoneNumber", "idVerification", "kba", "recipientNotificationSettings", "authenticationRetryCount", "enableQes", "deliveryMode", "authenticationSettings", "groupSigners", "witnesses", "witnessSettings"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -249,7 +253,9 @@ class DocumentSignerDetails(BaseModel):
             "enableQes": obj.get("enableQes"),
             "deliveryMode": obj.get("deliveryMode"),
             "authenticationSettings": SignerAuthenticationSettings.from_dict(obj["authenticationSettings"]) if obj.get("authenticationSettings") is not None else None,
-            "groupSigners": [GroupSigner.from_dict(_item) for _item in obj["groupSigners"]] if obj.get("groupSigners") is not None else None
+            "groupSigners": [GroupSigner.from_dict(_item) for _item in obj["groupSigners"]] if obj.get("groupSigners") is not None else None,
+            "witnesses": [DocumentWitnessDetails.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettingsDetails.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -298,6 +304,8 @@ class DocumentSignerDetails(BaseModel):
             "delivery_mode": "(str,)",
             "authentication_settings": "(SignerAuthenticationSettings,)",
             "group_signers": "(List[GroupSigner],)",
+            "witnesses": "(List[DocumentWitnessDetails],)",
+            "witness_settings": "(WitnessSettingsDetails,)",
         }
 
     @classmethod
@@ -305,5 +313,6 @@ class DocumentSignerDetails(BaseModel):
         return property_name in [
             "form_fields",
             "group_signers",
+            "witnesses",
         ]
 

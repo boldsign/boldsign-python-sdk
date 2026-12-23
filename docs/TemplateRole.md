@@ -25,6 +25,8 @@ Name | Type | Description | Notes
 **allow_role_delete** | **bool** |  | [optional] 
 **recipient_notification_settings** | [**RecipientNotificationSettings**](RecipientNotificationSettings.md) |  | [optional] 
 **enable_qes** | **bool** |  | [optional] 
+**witnesses** | [**List[DocumentWitness]**](DocumentWitness.md) |  | [optional] 
+**witness_settings** | [**WitnessSettings**](WitnessSettings.md) |  | [optional] 
 
 ## Example
 

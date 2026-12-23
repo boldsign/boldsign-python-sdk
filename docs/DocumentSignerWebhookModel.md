@@ -32,6 +32,8 @@ Name | Type | Description | Notes
 **last_reminder_sent_on** | **datetime** |  | [optional] 
 **authentication_retry_count** | **int** |  | [optional] 
 **authentication_settings** | [**SignerAuthenticationWebhookModel**](SignerAuthenticationWebhookModel.md) |  | [optional] 
+**witnesses** | [**List[DocumentWitnessWebhookModel]**](DocumentWitnessWebhookModel.md) |  | [optional] 
+**witness_settings** | [**WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  | [optional] 
 
 ## Example
 

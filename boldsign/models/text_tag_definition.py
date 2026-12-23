@@ -24,9 +24,12 @@ from typing_extensions import Annotated
 from boldsign.models.attachment_info import AttachmentInfo
 from boldsign.models.collaboration_settings import CollaborationSettings
 from boldsign.models.conditional_rule import ConditionalRule
+from boldsign.models.currency_format_settings import CurrencyFormatSettings
+from boldsign.models.custom_format_settings import CustomFormatSettings
 from boldsign.models.font import Font
 from boldsign.models.formula_field_settings import FormulaFieldSettings
 from boldsign.models.image_info import ImageInfo
+from boldsign.models.number_format_settings import NumberFormatSettings
 from boldsign.models.size import Size
 from boldsign.models.text_tag_offset import TextTagOffset
 from boldsign.models.validation import Validation
@@ -63,23 +66,37 @@ class TextTagDefinition(BaseModel):
     offset: Optional[TextTagOffset] = None
     label: Optional[StrictStr] = None
     tab_index: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=-1)]] = Field(default=None, alias="tabIndex")
+    formula_field_settings: Optional[FormulaFieldSettings] = Field(default=None, alias="formulaFieldSettings")
+    number_format_settings: Optional[NumberFormatSettings] = Field(default=None, alias="numberFormatSettings")
+    currency_format_settings: Optional[CurrencyFormatSettings] = Field(default=None, alias="currencyFormatSettings")
+    custom_format_settings: Optional[CustomFormatSettings] = Field(default=None, alias="customFormatSettings")
+    formula_format_type: Optional[StrictStr] = Field(default=None, alias="formulaFormatType")
     data_sync_tag: Optional[StrictStr] = Field(default=None, alias="dataSyncTag")
     text_align: Optional[StrictStr] = Field(default=None, alias="textAlign")
     text_direction: Optional[StrictStr] = Field(default=None, alias="textDirection")
     character_spacing: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="characterSpacing")
     character_limit: Optional[Annotated[int, Field(le=2147483647, strict=True, ge=0)]] = Field(default=None, alias="characterLimit")
-    formula_field_settings: Optional[FormulaFieldSettings] = Field(default=None, alias="formulaFieldSettings")
     resize_option: Optional[StrictStr] = Field(default=None, alias="resizeOption")
     collaboration_settings: Optional[CollaborationSettings] = Field(default=None, alias="collaborationSettings")
     is_masked: Optional[StrictBool] = Field(default=False, alias="isMasked")
     conditional_rules: Optional[List[ConditionalRule]] = Field(default=None, alias="conditionalRules")
-    __properties: ClassVar[List[str]] = ["definitionId", "type", "signerIndex", "isRequired", "placeholder", "fieldId", "font", "validation", "size", "dateFormat", "timeFormat", "radioGroupName", "groupName", "value", "dropdownOptions", "imageInfo", "hyperlinkText", "attachmentInfo", "backgroundHexColor", "isReadOnly", "offset", "label", "tabIndex", "dataSyncTag", "textAlign", "textDirection", "characterSpacing", "characterLimit", "formulaFieldSettings", "resizeOption", "collaborationSettings", "isMasked", "conditionalRules"]
+    __properties: ClassVar[List[str]] = ["definitionId", "type", "signerIndex", "isRequired", "placeholder", "fieldId", "font", "validation", "size", "dateFormat", "timeFormat", "radioGroupName", "groupName", "value", "dropdownOptions", "imageInfo", "hyperlinkText", "attachmentInfo", "backgroundHexColor", "isReadOnly", "offset", "label", "tabIndex", "formulaFieldSettings", "numberFormatSettings", "currencyFormatSettings", "customFormatSettings", "formulaFormatType", "dataSyncTag", "textAlign", "textDirection", "characterSpacing", "characterLimit", "resizeOption", "collaborationSettings", "isMasked", "conditionalRules"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
         if value not in set(['Signature', 'Initial', 'CheckBox', 'TextBox', 'Label', 'DateSigned', 'RadioButton', 'Image', 'Attachment', 'EditableDate', 'Hyperlink', 'Dropdown', 'Title', 'Company', 'Formula', 'Drawing']):
             raise ValueError("must be one of enum values ('Signature', 'Initial', 'CheckBox', 'TextBox', 'Label', 'DateSigned', 'RadioButton', 'Image', 'Attachment', 'EditableDate', 'Hyperlink', 'Dropdown', 'Title', 'Company', 'Formula', 'Drawing')")
+        return value
+
+    @field_validator('formula_format_type')
+    def formula_format_type_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['None', 'Number', 'DateTime', 'Currency']):
+            raise ValueError("must be one of enum values ('None', 'Number', 'DateTime', 'Currency')")
         return value
 
     @field_validator('text_align')
@@ -212,12 +229,16 @@ class TextTagDefinition(BaseModel):
             "offset": TextTagOffset.from_dict(obj["offset"]) if obj.get("offset") is not None else None,
             "label": obj.get("label"),
             "tabIndex": obj.get("tabIndex"),
+            "formulaFieldSettings": FormulaFieldSettings.from_dict(obj["formulaFieldSettings"]) if obj.get("formulaFieldSettings") is not None else None,
+            "numberFormatSettings": NumberFormatSettings.from_dict(obj["numberFormatSettings"]) if obj.get("numberFormatSettings") is not None else None,
+            "currencyFormatSettings": CurrencyFormatSettings.from_dict(obj["currencyFormatSettings"]) if obj.get("currencyFormatSettings") is not None else None,
+            "customFormatSettings": CustomFormatSettings.from_dict(obj["customFormatSettings"]) if obj.get("customFormatSettings") is not None else None,
+            "formulaFormatType": obj.get("formulaFormatType"),
             "dataSyncTag": obj.get("dataSyncTag"),
             "textAlign": obj.get("textAlign"),
             "textDirection": obj.get("textDirection"),
             "characterSpacing": obj.get("characterSpacing"),
             "characterLimit": obj.get("characterLimit"),
-            "formulaFieldSettings": FormulaFieldSettings.from_dict(obj["formulaFieldSettings"]) if obj.get("formulaFieldSettings") is not None else None,
             "resizeOption": obj.get("resizeOption"),
             "collaborationSettings": CollaborationSettings.from_dict(obj["collaborationSettings"]) if obj.get("collaborationSettings") is not None else None,
             "isMasked": obj.get("isMasked") if obj.get("isMasked") is not None else False,
@@ -261,12 +282,16 @@ class TextTagDefinition(BaseModel):
             "offset": "(TextTagOffset,)",
             "label": "(str,)",
             "tab_index": "(int,)",
+            "formula_field_settings": "(FormulaFieldSettings,)",
+            "number_format_settings": "(NumberFormatSettings,)",
+            "currency_format_settings": "(CurrencyFormatSettings,)",
+            "custom_format_settings": "(CustomFormatSettings,)",
+            "formula_format_type": "(str,)",
             "data_sync_tag": "(str,)",
             "text_align": "(str,)",
             "text_direction": "(str,)",
             "character_spacing": "(float,)",
             "character_limit": "(int,)",
-            "formula_field_settings": "(FormulaFieldSettings,)",
             "resize_option": "(str,)",
             "collaboration_settings": "(CollaborationSettings,)",
             "is_masked": "(bool,)",

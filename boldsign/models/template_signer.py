@@ -22,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from boldsign.models.phone_number_webhook_model import PhoneNumberWebhookModel
 from boldsign.models.template_group_signer_webhook_model import TemplateGroupSignerWebhookModel
+from boldsign.models.template_witness_webhook_model import TemplateWitnessWebhookModel
+from boldsign.models.witness_settings_webhook_model import WitnessSettingsWebhookModel
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -51,7 +53,9 @@ class TemplateSigner(BaseModel):
     impose_authentication: Optional[StrictStr] = Field(default=None, alias="imposeAuthentication")
     allow_field_configuration: Optional[StrictBool] = Field(default=None, alias="allowFieldConfiguration")
     role_index: Optional[StrictInt] = Field(default=None, alias="roleIndex")
-    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "groupSigners", "phoneNumber", "enableAccessCode", "enableEmailOTP", "status", "userId", "order", "signerType", "signType", "groupId", "hostEmail", "hostName", "hostUserId", "imposeAuthentication", "allowFieldConfiguration", "roleIndex"]
+    witnesses: Optional[List[TemplateWitnessWebhookModel]] = None
+    witness_settings: Optional[WitnessSettingsWebhookModel] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "groupSigners", "phoneNumber", "enableAccessCode", "enableEmailOTP", "status", "userId", "order", "signerType", "signType", "groupId", "hostEmail", "hostName", "hostUserId", "imposeAuthentication", "allowFieldConfiguration", "roleIndex", "witnesses", "witnessSettings"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -158,7 +162,9 @@ class TemplateSigner(BaseModel):
             "hostUserId": obj.get("hostUserId"),
             "imposeAuthentication": obj.get("imposeAuthentication"),
             "allowFieldConfiguration": obj.get("allowFieldConfiguration"),
-            "roleIndex": obj.get("roleIndex")
+            "roleIndex": obj.get("roleIndex"),
+            "witnesses": [TemplateWitnessWebhookModel.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettingsWebhookModel.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -194,11 +200,14 @@ class TemplateSigner(BaseModel):
             "impose_authentication": "(str,)",
             "allow_field_configuration": "(bool,)",
             "role_index": "(int,)",
+            "witnesses": "(List[TemplateWitnessWebhookModel],)",
+            "witness_settings": "(WitnessSettingsWebhookModel,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
             "group_signers",
+            "witnesses",
         ]
 

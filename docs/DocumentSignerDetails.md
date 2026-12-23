@@ -37,6 +37,8 @@ Name | Type | Description | Notes
 **delivery_mode** | **str** |  | [optional] 
 **authentication_settings** | [**SignerAuthenticationSettings**](SignerAuthenticationSettings.md) |  | [optional] 
 **group_signers** | [**List[GroupSigner]**](GroupSigner.md) |  | [optional] 
+**witnesses** | [**List[DocumentWitnessDetails]**](DocumentWitnessDetails.md) |  | [optional] 
+**witness_settings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional] 
 
 ## Example
 

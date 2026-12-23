@@ -22,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, Strict
 from typing import Any, ClassVar, Dict, List, Optional
 from boldsign.models.phone_number import PhoneNumber
 from boldsign.models.template_group_signer import TemplateGroupSigner
+from boldsign.models.template_witness_details import TemplateWitnessDetails
+from boldsign.models.witness_settings_details import WitnessSettingsDetails
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -51,7 +53,9 @@ class TemplateSignerDetails(BaseModel):
     sign_type: Optional[StrictStr] = Field(default=None, alias="signType")
     group_id: Optional[StrictStr] = Field(default=None, alias="groupId")
     group_signers: Optional[List[TemplateGroupSigner]] = Field(default=None, alias="groupSigners")
-    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "phoneNumber", "status", "enableAccessCode", "enableEmailOTP", "imposeAuthentication", "deliveryMode", "allowFieldConfiguration", "userId", "order", "signerType", "hostEmail", "hostName", "hostUserId", "signType", "groupId", "groupSigners"]
+    witnesses: Optional[List[TemplateWitnessDetails]] = None
+    witness_settings: Optional[WitnessSettingsDetails] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "phoneNumber", "status", "enableAccessCode", "enableEmailOTP", "imposeAuthentication", "deliveryMode", "allowFieldConfiguration", "userId", "order", "signerType", "hostEmail", "hostName", "hostUserId", "signType", "groupId", "groupSigners", "witnesses", "witnessSettings"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -198,7 +202,9 @@ class TemplateSignerDetails(BaseModel):
             "hostUserId": obj.get("hostUserId"),
             "signType": obj.get("signType"),
             "groupId": obj.get("groupId"),
-            "groupSigners": [TemplateGroupSigner.from_dict(_item) for _item in obj["groupSigners"]] if obj.get("groupSigners") is not None else None
+            "groupSigners": [TemplateGroupSigner.from_dict(_item) for _item in obj["groupSigners"]] if obj.get("groupSigners") is not None else None,
+            "witnesses": [TemplateWitnessDetails.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettingsDetails.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -234,11 +240,14 @@ class TemplateSignerDetails(BaseModel):
             "sign_type": "(str,)",
             "group_id": "(str,)",
             "group_signers": "(List[TemplateGroupSigner],)",
+            "witnesses": "(List[TemplateWitnessDetails],)",
+            "witness_settings": "(WitnessSettingsDetails,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
             "group_signers",
+            "witnesses",
         ]
 
