@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **sign_type** | **str** |  | [optional] 
 **group_id** | **str** |  | [optional] 
 **group_signers** | [**List[TemplateGroupSigner]**](TemplateGroupSigner.md) |  | [optional] 
+**witnesses** | [**List[TemplateWitnessDetails]**](TemplateWitnessDetails.md) |  | [optional] 
+**witness_settings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional] 
 
 ## Example
 

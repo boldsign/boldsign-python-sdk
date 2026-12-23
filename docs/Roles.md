@@ -31,6 +31,8 @@ Name | Type | Description | Notes
 **recipient_notification_settings** | [**RecipientNotificationSettings**](RecipientNotificationSettings.md) |  | [optional] 
 **enable_qes** | **bool** |  | [optional] 
 **group_signers** | [**List[TemplateGroupSigner]**](TemplateGroupSigner.md) |  | [optional] 
+**witnesses** | [**List[TemplateRoleWitness]**](TemplateRoleWitness.md) |  | [optional] 
+**witness_settings** | [**WitnessSettingsDetails**](WitnessSettingsDetails.md) |  | [optional] 
 
 ## Example
 

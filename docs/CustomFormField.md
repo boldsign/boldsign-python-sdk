@@ -41,6 +41,10 @@ Name | Type | Description | Notes
 **background_hex_color** | **str** |  | [optional] 
 **resize_option** | **str** |  | [optional] 
 **is_masked** | **bool** |  | [optional] [default to False]
+**number_format_settings** | [**NumberFormatSettings**](NumberFormatSettings.md) |  | [optional] 
+**currency_format_settings** | [**CurrencyFormatSettings**](CurrencyFormatSettings.md) |  | [optional] 
+**custom_format_settings** | [**CustomFormatSettings**](CustomFormatSettings.md) |  | [optional] 
+**formula_format_type** | **str** |  | [optional] 
 
 ## Example
 

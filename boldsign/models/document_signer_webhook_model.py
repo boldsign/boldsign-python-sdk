@@ -22,10 +22,12 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from boldsign.models.document_group_signer_webhook_model import DocumentGroupSignerWebhookModel
+from boldsign.models.document_witness_webhook_model import DocumentWitnessWebhookModel
 from boldsign.models.id_verification_signer_webhook_model import IdVerificationSignerWebhookModel
 from boldsign.models.kba_signer_webhook_model import KbaSignerWebhookModel
 from boldsign.models.phone_number_webhook_model import PhoneNumberWebhookModel
 from boldsign.models.signer_authentication_webhook_model import SignerAuthenticationWebhookModel
+from boldsign.models.witness_settings_webhook_model import WitnessSettingsWebhookModel
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -63,7 +65,9 @@ class DocumentSignerWebhookModel(BaseModel):
     last_reminder_sent_on: Optional[datetime] = Field(default=None, alias="lastReminderSentOn")
     authentication_retry_count: Optional[StrictInt] = Field(default=None, alias="authenticationRetryCount")
     authentication_settings: Optional[SignerAuthenticationWebhookModel] = Field(default=None, alias="authenticationSettings")
-    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "id", "groupSigners", "phoneNumber", "status", "enableAccessCode", "isAuthenticationFailed", "enableEmailOTP", "isDeliveryFailed", "isViewed", "order", "signerType", "signType", "groupId", "isReassigned", "reassignMessage", "declineMessage", "lastActivityDate", "authenticationType", "idVerification", "kba", "allowFieldConfiguration", "lastReminderSentOn", "authenticationRetryCount", "authenticationSettings"]
+    witnesses: Optional[List[DocumentWitnessWebhookModel]] = None
+    witness_settings: Optional[WitnessSettingsWebhookModel] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["signerName", "signerRole", "signerEmail", "id", "groupSigners", "phoneNumber", "status", "enableAccessCode", "isAuthenticationFailed", "enableEmailOTP", "isDeliveryFailed", "isViewed", "order", "signerType", "signType", "groupId", "isReassigned", "reassignMessage", "declineMessage", "lastActivityDate", "authenticationType", "idVerification", "kba", "allowFieldConfiguration", "lastReminderSentOn", "authenticationRetryCount", "authenticationSettings", "witnesses", "witnessSettings"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -178,7 +182,9 @@ class DocumentSignerWebhookModel(BaseModel):
             "allowFieldConfiguration": obj.get("allowFieldConfiguration"),
             "lastReminderSentOn": obj.get("lastReminderSentOn"),
             "authenticationRetryCount": obj.get("authenticationRetryCount"),
-            "authenticationSettings": SignerAuthenticationWebhookModel.from_dict(obj["authenticationSettings"]) if obj.get("authenticationSettings") is not None else None
+            "authenticationSettings": SignerAuthenticationWebhookModel.from_dict(obj["authenticationSettings"]) if obj.get("authenticationSettings") is not None else None,
+            "witnesses": [DocumentWitnessWebhookModel.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettingsWebhookModel.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -222,11 +228,14 @@ class DocumentSignerWebhookModel(BaseModel):
             "last_reminder_sent_on": "(datetime,)",
             "authentication_retry_count": "(int,)",
             "authentication_settings": "(SignerAuthenticationWebhookModel,)",
+            "witnesses": "(List[DocumentWitnessWebhookModel],)",
+            "witness_settings": "(WitnessSettingsWebhookModel,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
             "group_signers",
+            "witnesses",
         ]
 

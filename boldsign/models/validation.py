@@ -38,8 +38,8 @@ class Validation(BaseModel):
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['NumberOnly', 'Email', 'Currency', 'Regex', 'None']):
-            raise ValueError("must be one of enum values ('NumberOnly', 'Email', 'Currency', 'Regex', 'None')")
+        if value not in set(['NumberOnly', 'Email', 'Currency', 'Regex', 'None', 'CustomFormat']):
+            raise ValueError("must be one of enum values ('NumberOnly', 'Email', 'Currency', 'Regex', 'None', 'CustomFormat')")
         return value
 
     model_config = ConfigDict(

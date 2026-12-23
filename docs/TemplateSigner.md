@@ -24,6 +24,8 @@ Name | Type | Description | Notes
 **impose_authentication** | **str** |  | [optional] 
 **allow_field_configuration** | **bool** |  | [optional] 
 **role_index** | **int** |  | [optional] 
+**witnesses** | [**List[TemplateWitnessWebhookModel]**](TemplateWitnessWebhookModel.md) |  | [optional] 
+**witness_settings** | [**WitnessSettingsWebhookModel**](WitnessSettingsWebhookModel.md) |  | [optional] 
 
 ## Example
 

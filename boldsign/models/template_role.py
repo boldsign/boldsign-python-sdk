@@ -21,9 +21,11 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from boldsign.models.document_witness import DocumentWitness
 from boldsign.models.form_field import FormField
 from boldsign.models.phone_number import PhoneNumber
 from boldsign.models.recipient_notification_settings import RecipientNotificationSettings
+from boldsign.models.witness_settings import WitnessSettings
 from typing import Optional, Set, Tuple
 from typing_extensions import Self
 import io
@@ -54,7 +56,9 @@ class TemplateRole(BaseModel):
     allow_role_delete: Optional[StrictBool] = Field(default=None, alias="allowRoleDelete")
     recipient_notification_settings: Optional[RecipientNotificationSettings] = Field(default=None, alias="recipientNotificationSettings")
     enable_qes: Optional[StrictBool] = Field(default=None, alias="enableQes")
-    __properties: ClassVar[List[str]] = ["index", "name", "defaultSignerName", "defaultSignerEmail", "signerOrder", "signerType", "hostEmail", "language", "locale", "signType", "defaultGroupId", "imposeAuthentication", "phoneNumber", "deliveryMode", "allowFieldConfiguration", "formFields", "allowRoleEdit", "allowRoleDelete", "recipientNotificationSettings", "enableQes"]
+    witnesses: Optional[Annotated[List[DocumentWitness], Field(max_length=2)]] = None
+    witness_settings: Optional[WitnessSettings] = Field(default=None, alias="witnessSettings")
+    __properties: ClassVar[List[str]] = ["index", "name", "defaultSignerName", "defaultSignerEmail", "signerOrder", "signerType", "hostEmail", "language", "locale", "signType", "defaultGroupId", "imposeAuthentication", "phoneNumber", "deliveryMode", "allowFieldConfiguration", "formFields", "allowRoleEdit", "allowRoleDelete", "recipientNotificationSettings", "enableQes", "witnesses", "witnessSettings"]
 
     @field_validator('signer_type')
     def signer_type_validate_enum(cls, value):
@@ -212,7 +216,9 @@ class TemplateRole(BaseModel):
             "allowRoleEdit": obj.get("allowRoleEdit"),
             "allowRoleDelete": obj.get("allowRoleDelete"),
             "recipientNotificationSettings": RecipientNotificationSettings.from_dict(obj["recipientNotificationSettings"]) if obj.get("recipientNotificationSettings") is not None else None,
-            "enableQes": obj.get("enableQes")
+            "enableQes": obj.get("enableQes"),
+            "witnesses": [DocumentWitness.from_dict(_item) for _item in obj["witnesses"]] if obj.get("witnesses") is not None else None,
+            "witnessSettings": WitnessSettings.from_dict(obj["witnessSettings"]) if obj.get("witnessSettings") is not None else None
         })
         return _obj
 
@@ -249,11 +255,14 @@ class TemplateRole(BaseModel):
             "allow_role_delete": "(bool,)",
             "recipient_notification_settings": "(RecipientNotificationSettings,)",
             "enable_qes": "(bool,)",
+            "witnesses": "(List[DocumentWitness],)",
+            "witness_settings": "(WitnessSettings,)",
         }
 
     @classmethod
     def openapi_type_is_array(cls, property_name: str) -> bool:
         return property_name in [
             "form_fields",
+            "witnesses",
         ]
 

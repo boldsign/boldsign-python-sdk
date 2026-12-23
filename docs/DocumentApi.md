@@ -1279,7 +1279,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_embedded_sign_link**
-> EmbeddedSigningLink get_embedded_sign_link(document_id, signer_email=signer_email, country_code=country_code, phone_number=phone_number, sign_link_valid_till=sign_link_valid_till, redirect_url=redirect_url)
+> EmbeddedSigningLink get_embedded_sign_link(document_id, signer_email=signer_email, witness_email=witness_email, country_code=country_code, phone_number=phone_number, sign_link_valid_till=sign_link_valid_till, redirect_url=redirect_url)
 
 Get sign link for Embedded Sign.
 
@@ -1304,6 +1304,7 @@ with boldsign.ApiClient(configuration) as api_client:
     api_instance = boldsign.DocumentApi(api_client)
     document_id = 'document_id_example' # str | 
     signer_email = 'signer_email_example' # str |  (optional)
+    witness_email = 'witness_email_example' # str |  (optional)
     country_code = 'country_code_example' # str |  (optional)
     phone_number = 'phone_number_example' # str |  (optional)
     sign_link_valid_till = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
@@ -1311,7 +1312,7 @@ with boldsign.ApiClient(configuration) as api_client:
 
     try:
         # Get sign link for Embedded Sign.
-        api_response = api_instance.get_embedded_sign_link(document_id, signer_email=signer_email, country_code=country_code, phone_number=phone_number, sign_link_valid_till=sign_link_valid_till, redirect_url=redirect_url)
+        api_response = api_instance.get_embedded_sign_link(document_id, signer_email=signer_email, witness_email=witness_email, country_code=country_code, phone_number=phone_number, sign_link_valid_till=sign_link_valid_till, redirect_url=redirect_url)
         print("The response of DocumentApi->get_embedded_sign_link:\n")
         pprint(api_response)
     except Exception as e:
@@ -1327,6 +1328,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **document_id** | **str**|  | 
  **signer_email** | **str**|  | [optional] 
+ **witness_email** | **str**|  | [optional] 
  **country_code** | **str**|  | [optional] 
  **phone_number** | **str**|  | [optional] 
  **sign_link_valid_till** | **datetime**|  | [optional] 

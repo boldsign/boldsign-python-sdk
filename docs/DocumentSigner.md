@@ -30,6 +30,8 @@ Name | Type | Description | Notes
 **authentication_retry_count** | **int** |  | [optional] 
 **enable_qes** | **bool** |  | [optional] 
 **authentication_settings** | [**AuthenticationSettings**](AuthenticationSettings.md) |  | [optional] 
+**witnesses** | [**List[DocumentWitness]**](DocumentWitness.md) |  | [optional] 
+**witness_settings** | [**WitnessSettings**](WitnessSettings.md) |  | [optional] 
 
 ## Example
 
