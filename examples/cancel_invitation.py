@@ -13,7 +13,7 @@ with boldsign.ApiClient(configuration) as api_client:
     user_api = boldsign.UserApi(api_client)
     
     cancel_invitation_response = user_api.cancel_invitation(
-        user_id="0f6d64c3-54b6-49c8-a933-149cbe0b8cc0"
+        user_id="USER_ID"
     )
     
-    print(f"User invitation successfully cancel")
+    print(f"User invitation successfully canceled")

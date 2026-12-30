@@ -13,7 +13,7 @@ with boldsign.ApiClient(configuration) as api_client:
     teams_api = boldsign.TeamsApi(api_client)
     
     team_update_requests = boldsign.TeamUpdateRequest(
-        teamId="8b637de3-27db-4603-a7d7-6a4fdd0124b8",
+        teamId="TEAM_ID",  # Replace with your actual team ID
         teamName="Sales"                
     )  
     

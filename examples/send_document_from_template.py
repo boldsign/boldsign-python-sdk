@@ -39,10 +39,10 @@ with boldsign.ApiClient(configuration) as api_client:
         locale="EN"
     )
 
-    template_id = "c7de007a-3a19-4f5d-bd37-994d2186a2b3"
+    template_id = "TEMPLATE_ID"  # Replace with your actual template ID
 
     send_for_sign_from_template_form = boldsign.SendForSignFromTemplateForm(
-        files=["D:/Github/22.10.2024/Examples/open-api-sdk/python/sdk/tests/documents/input/nda-document.pdf"],
+        files=["sdk/tests/documents/input/nda-document.pdf"],
         title="Invitation form",
         message="Kindly review and sign this.",
         roles=[role],

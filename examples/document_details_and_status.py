@@ -12,6 +12,6 @@ with boldsign.ApiClient(configuration) as api_client:
 
     document_api = boldsign.DocumentApi(api_client)
 
-    get_properties_response = document_api.get_properties(document_id="8f59295d-xxxx-xxxx-xxxx-e7dc88cfff2c")
+    get_properties_response = document_api.get_properties(document_id="DOCUMENT_ID")
 
     print(f"Document properties: {get_properties_response}")

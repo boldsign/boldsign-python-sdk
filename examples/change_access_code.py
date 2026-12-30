@@ -17,7 +17,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     response = document_api.change_access_code(
-        document_id="9b6e89e8-708e-4ee7-a37d-a604b552df46",
+        document_id="DOCUMENT_ID",
         access_code_details=access_code_details,
         email_id="alexgayle@cubeflakes.com"
     )
@@ -34,7 +34,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     response = document_api.change_access_code(
-        document_id="9b6e89e8-708e-4ee7-a37d-a604b552df46",
+        document_id="DOCUMENT_ID",
         access_code_details=access_code_details,
         email_id="alexgayle@cubeflakes.com",
         z_order=2

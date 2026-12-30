@@ -54,11 +54,11 @@ with boldsign.ApiClient(configuration) as api_client:
         showTooltip=False,
         enableSigningOrder=False,
         roleRemovalIndices=[1, 2],
-        files=["D:/Github/22.10.2024/Examples/open-api-sdk/python/sdk/tests/documents/input/nda-document1.pdf"]
+        files=["sdk/tests/documents/input/nda-document1.pdf"]
     )
     
     create_embedded_request_url_template_response = template_api.create_embedded_request_url_template(
-        template_id="c7de007a-3a19-4f5d-bd37-994d2186a2b3",
+        template_id="TEMPLATE_ID",
         embedded_send_template_form_request=embedded_send_template_form_requests
     )
     

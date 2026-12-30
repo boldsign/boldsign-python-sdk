@@ -51,7 +51,7 @@ with boldsign.ApiClient(configuration) as api_client:
         showTooltip=False,
         allowNewFiles=True,
         viewOption="PreparePage",
-        files=["D:/Github/22.10.2024/Examples/open-api-sdk/python/sdk/tests/documents/input/nda-document.pdf"],
+        files=["sdk/tests/documents/input/nda-document.pdf"],
     )
     
     embedded_request_url_document_response = template_api.create_embedded_template_url(

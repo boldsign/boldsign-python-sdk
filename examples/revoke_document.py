@@ -17,7 +17,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     revoke_document_response = document_api.revoke_document(
-        document_id="4a140c48-88fe-479a-9543-b23074234691",
+        document_id="DOCUMENT_ID",
         revoke_document=revoke_document
     )
     

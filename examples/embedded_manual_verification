@@ -13,7 +13,7 @@ configuration = boldsign.Configuration(
 with boldsign.ApiClient(configuration) as api_client:
     identity_verification_api = boldsign.IdentityVerificationApi(api_client)
     create_embedded_verification_url = boldsign.EmbeddedFileDetails(
-       emailId="sivaramani.sivaraj@syncfusion.com",
+       emailId="sivaramani.sivaraj+signer@syncfusion.com",
        countryCode="+91",
        phoneNumber="87654345678",
        redirectUrl="www.boldsign.com",

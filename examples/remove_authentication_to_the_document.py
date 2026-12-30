@@ -18,7 +18,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     remove_authentication_response = document_api.remove_authentication(
-        document_id="b50b87bb-0780-4671-a25c-06014bb91a0d",
+        document_id="DOCUMENT_ID",
         remove_authentication =remove_authentication
     )
     
@@ -36,7 +36,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     remove_authentication_response = document_api.remove_authentication(
-        document_id="b50b87bb-0780-4671-a25c-06014bb91a0d",
+        document_id="DOCUMENT_ID",
         remove_authentication =remove_authentication
     )
     
