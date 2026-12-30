@@ -5,14 +5,14 @@ import boldsign
 from datetime import datetime, timezone
 
 configuration = boldsign.Configuration(
-    api_key = "ZjVjNTczMGEtOTljNC00OTliLWEwYjMtNjc4MjAyMTFlZTY0",
-    host="https://staging-api.boldsign.com"
+    api_key = os.getenv('BoldSignAPIKey'),
+    host=os.getenv('BoldSignApiUrl')
 )
 with boldsign.ApiClient(configuration) as api_client:
     
     document_api = boldsign.DocumentApi(api_client)
     
-    documentId = "d784e65a-2e12-4c6d-92c9-081d001a8d10"
+    documentId = "YOUR_DOCUMENT_ID"
     signingEmail = "hankwhite@cubeflakes.com"
     redirectUrl= "https://www.syncfusion.com/"
     signLinkValidTill=datetime(2026, 10, 9, 8, 49, 0, tzinfo=timezone.utc)
