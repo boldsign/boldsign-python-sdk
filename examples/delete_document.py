@@ -13,7 +13,7 @@ with boldsign.ApiClient(configuration) as api_client:
     document_api = boldsign.DocumentApi(api_client)
     
     delete_document_response = document_api.delete_document(
-        document_id="3f6b8caa-b2ad-43e6-891f-a4711d243127"
+        document_id="DOCUMENT_ID"
     )
     
     print(f"Successfully document deleted")

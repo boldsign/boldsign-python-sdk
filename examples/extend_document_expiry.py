@@ -18,7 +18,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
 
     extend_expiry_response = document_api.extend_expiry(
-        document_id="4a140c48-88fe-479a-9543-b23074234691",
+        document_id="DOCUMENT_ID",
         extend_expiry=extend_expiry
     )
     

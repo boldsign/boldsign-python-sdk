@@ -22,7 +22,7 @@ with boldsign.ApiClient(configuration) as api_client:
         showToolbar=False
     )
     
-    templateId = "c7de007a-3a19-4f5d-bd37-994d2186a2b3"
+    templateId = "TEMPLATE_ID"
        
     get_embedded_template_edit_url_response = template_api.get_embedded_template_edit_url(
         template_id=templateId,

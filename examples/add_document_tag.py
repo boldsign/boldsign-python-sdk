@@ -13,7 +13,7 @@ with boldsign.ApiClient(configuration) as api_client:
     document_api = boldsign.DocumentApi(api_client)
     
     document_tags = boldsign.DocumentTags(
-        documentId="f3a20eac-0ea8-42d1-b2ca-589e478684ad",
+        documentId="DOCUMENT_ID",
         tags=[
             "test",
             "api"

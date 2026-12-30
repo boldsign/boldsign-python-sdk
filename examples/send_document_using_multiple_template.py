@@ -37,7 +37,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
 
     merge_and_send_for_sign_form = boldsign.MergeAndSendForSignForm(
-        templateIds=["fedd5fd3-ae2c-4696-aadc-d5665c7f9e53", "c7de007a-3a19-4f5d-bd37-994d2186a2b3"],
+        templateIds=["TEMPLATE_ID_1", "TEMPLATE_ID_2"],
         roles=[role]
     )
 

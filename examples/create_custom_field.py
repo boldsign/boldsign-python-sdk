@@ -36,7 +36,7 @@ with boldsign.ApiClient(configuration) as api_client:
         fieldName="string",
         fieldDescription="string",
         fieldOrder=1,
-        brandId="a10f3ce5-03c1-4bf7-bc71-4a36cf97de0f",
+        brandId="BRAND_ID",
         sharedField=True,
         formField=custom_form_fields
     )   

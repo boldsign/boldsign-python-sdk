@@ -18,7 +18,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     add_authentication_response = document_api.add_authentication(
-        document_id="0d5535e0-abc3-4ac1-ae95-4a64b84cded2",
+        document_id="DOCUMENT_ID",
         access_code_detail=access_code_detail
     )
     
@@ -37,7 +37,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     response = document_api.add_authentication(
-        document_id="55a9f1ad-e46b-4e25-abe0-6d944d10374f",
+        document_id="DOCUMENT_ID",
         access_code_detail=access_code_detail
     )
     
@@ -60,7 +60,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     response = document_api.add_authentication(
-        document_id="b50b87bb-0780-4671-a25c-06014bb91a0d",
+        document_id="DOCUMENT_ID",
         access_code_detail=access_code_detail
     )
     
@@ -78,7 +78,7 @@ with boldsign.ApiClient(configuration) as api_client:
     )
     
     response = document_api.add_authentication(
-        document_id="48d03b85-f23b-4000-8fa7-c34dfd153526",
+        document_id="DOCUMENT_ID",
         access_code_detail=access_code_details
     )
     

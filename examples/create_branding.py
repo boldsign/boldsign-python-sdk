@@ -26,7 +26,7 @@ with boldsign.ApiClient(configuration) as api_client:
         email_signed_document="1",
         hide_decline=False,
         hide_save=False,
-        brand_logo="D:/Github/22.10.2024/Examples/open-api-sdk/python/sdk/tests/documents/input/logo.png"
+        brand_logo="sdk/tests/documents/input/logo.png"
     )
     
     print(f"Brand successfully created")

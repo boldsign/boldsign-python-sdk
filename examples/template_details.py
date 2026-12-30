@@ -12,7 +12,7 @@ with boldsign.ApiClient(configuration) as api_client:
 
     template_api = boldsign.TemplateApi(api_client)
     
-    template_id = "c7de007a-3a19-4f5d-bd37-994d2186a2b3"
+    template_id = "TEMPLATE_ID"  # Replace with your actual template ID
     
     template_properties_response = template_api.get_properties(template_id)
 

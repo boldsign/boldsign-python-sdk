@@ -54,7 +54,7 @@ with boldsign.ApiClient(configuration) as api_client:
         message="This is document message sent from API Python SDK",
         enableSigningOrder=False,
         signers=[document_signer],
-        files=["D:/Github/22.10.2024/Examples/open-api-sdk/python/sdk/tests/documents/input/nda-document.pdf"],           
+        files=["sdk/tests/documents/input/nda-document.pdf"],           
     )
     
     embedded_request_url_document_response = document_api.create_embedded_request_url_document(

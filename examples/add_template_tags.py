@@ -13,7 +13,7 @@ with boldsign.ApiClient(configuration) as api_client:
     template_api = boldsign.TemplateApi(api_client)
     
     templateTag = boldsign.TemplateTag(
-        templateId="c7de007a-3a19-4f5d-bd37-994d2186a2b3",
+        templateId="TEMPLATE_ID",
         documentLabels=[
             "test",
             "api"
